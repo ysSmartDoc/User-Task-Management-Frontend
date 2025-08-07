@@ -1,0 +1,196 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>Admin Dashboard</h2>
+
+      <!-- User Management -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3>User Management</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="addUser()" class="mb-4">
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <input type="text" class="form-control" placeholder="Name" [(ngModel)]="newUser.name" name="newUserName" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <input type="email" class="form-control" placeholder="Email" [(ngModel)]="newUser.email" name="newUserEmail" required>
+              </div>
+              <div class="col-md-2 mb-3">
+                <select class="form-select" [(ngModel)]="newUser.role" name="newUserRole">
+                  <option value="User">User</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+              <div class="col-md-2 mb-3">
+                <button type="submit" class="btn btn-primary w-100">Add User</button>
+              </div>
+            </div>
+          </form>
+
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users">
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                  <button class="btn btn-sm btn-info me-2" (click)="editUser(user)">Edit</button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteUser(user.id)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Edit User Modal -->
+          <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true" *ngIf="selectedUser">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <form>
+                    <div class="mb-3">
+                      <label for="editUserName" class="form-label">Name</label>
+                      <input type="text" class="form-control" id="editUserName" [(ngModel)]="selectedUser.name" name="editUserName">
+                    </div>
+                    <div class="mb-3">
+                      <label for="editUserEmail" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="editUserEmail" [(ngModel)]="selectedUser.email" name="editUserEmail">
+                    </div>
+                    <div class="mb-3">
+                      <label for="editUserRole" class="form-label">Role</label>
+                      <select class="form-select" id="editUserRole" [(ngModel)]="selectedUser.role" name="editUserRole">
+                        <option value="User">User</option>
+                        <option value="Admin">Admin</option>
+                      </select>
+                    </div>
+                  </form>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary" (click)="updateUser()" data-bs-dismiss="modal">Save changes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Management -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Task Management</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="addTask()" class="mb-4">
+            <div class="row">
+              <div class="col-md-3 mb-3">
+                <input type="text" class="form-control" placeholder="Title" [(ngModel)]="newTask.title" name="newTaskTitle" required>
+              </div>
+              <div class="col-md-4 mb-3">
+                <input type="text" class="form-control" placeholder="Description" [(ngModel)]="newTask.description" name="newTaskDescription" required>
+              </div>
+              <div class="col-md-2 mb-3">
+                <select class="form-select" [(ngModel)]="newTask.assignee" name="newTaskAssignee" required>
+                  <option *ngFor="let user of users" [value]="user.name">{{ user.name }}</option>
+                </select>
+              </div>
+              <div class="col-md-2 mb-3">
+                <input type="date" class="form-control" [(ngModel)]="newTask.dueDate" name="newTaskDueDate" required>
+              </div>
+              <div class="col-md-1 mb-3">
+                <button type="submit" class="btn btn-primary w-100">Add Task</button>
+              </div>
+            </div>
+          </form>
+
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Assignee</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let task of tasks">
+                <td>{{ task.id }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.assignee }}</td>
+                <td>{{ task.dueDate }}</td>
+                <td>{{ task.status }}</td>
+                <td>
+                  <button class="btn btn-sm btn-info me-2" (click)="editTask(task)">Edit</button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteTask(task.id)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Edit Task Modal -->
+          <div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalLabel" aria-hidden="true" *ngIf="selectedTask">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="editTaskModalLabel">Edit Task</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <form>
+                    <div class="mb-3">
+                      <label for="editTaskTitle" class="form-label">Title</label>
+                      <input type="text" class="form-control" id="editTaskTitle" [(ngModel)]="selectedTask.title" name="editTaskTitle">
+                    </div>
+                    <div class="mb-3">
+                      <label for="editTaskDescription" class="form-label">Description</label>
+                      <input type="text" class="form-control" id="editTaskDescription" [(ngModel)]="selectedTask.description" name="editTaskDescription">
+                    </div>
+                    <div class="mb-3">
+                      <label for="editTaskAssignee" class="form-label">Assignee</label>
+                      <select class="form-select" id="editTaskAssignee" [(ngModel)]="selectedTask.assignee" name="editTaskAssignee">
+                        <option *ngFor="let user of users" [value]="user.name">{{ user.name }}</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label for="editTaskDueDate" class="form-label">Due Date</label>
+                      <input type="date" class="form-control" id="editTaskDueDate" [(ngModel)]="selectedTask.dueDate" name="editTaskDueDate">
+                    </div>
+                    <div class="mb-3">
+                      <label for="editTaskStatus" class="form-label">Status</label>
+                      <select class="form-select" id="editTaskStatus" [(ngModel)]="selectedTask.status" name="editTaskStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                      </select>
+                    </div>
+                  </form>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary" (click)="updateTask()" data-bs-dismiss="modal">Save changes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

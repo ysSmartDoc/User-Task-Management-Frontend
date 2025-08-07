@@ -1,0 +1,52 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <h2>User Dashboard - Welcome, {{ currentUserName }}!</h2>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3>My Tasks</h3>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <label for="filterStatus" class="form-label">Filter by Status:</label>
+              <select class="form-select" id="filterStatus" [(ngModel)]="filterStatus" (change)="applyFilters()">
+                <option value="">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="filterDueDate" class="form-label">Filter by Due Date:</label>
+              <input type="date" class="form-control" id="filterDueDate" [(ngModel)]="filterDueDate" (change)="applyFilters()">
+            </div>
+          </div>
+
+          <div *ngIf="filteredTasks.length === 0" class="alert alert-info">
+            No tasks assigned or matching your filters.
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-4" *ngFor="let task of filteredTasks">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">{{ task.title }}</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">Assignee: {{ task.assignee }}</h6>
+                  <p class="card-text">{{ task.description }}</p>
+                  <p class="card-text"><strong>Due Date:</strong> {{ task.dueDate }}</p>
+                  <p class="card-text"><strong>Status:</strong> {{ task.status }}</p>
+                  <div class="btn-group" role="group" aria-label="Task actions">
+                    <button *ngIf="task.status !== 'In Progress'" class="btn btn-sm btn-warning" (click)="updateTaskStatus(task, 'In Progress')">Mark In Progress</button>
+                    <button *ngIf="task.status !== 'Completed'" class="btn btn-sm btn-success" (click)="updateTaskStatus(task, 'Completed')">Mark Completed</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
